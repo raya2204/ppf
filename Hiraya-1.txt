@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiraya - Graphic Designer v11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .blob {
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: blob 7s ease-in-out infinite;
+        }
+        
+        @keyframes blob {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, -10px); }
+            100% { transform: translate(0, 0px); }
+        }
+        
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .version-badge {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: linear-gradient(to right, #8b1538, #654321);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50" style="background: linear-gradient(135deg, #fdf5e6 0%, #f5f5dc 50%, #8b1538 100%);">
+    <!-- Version Badge -->
+    <div class="version-badge">
+        Version 11 ✨
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold" style="color: #8b1538;">Hiraya</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 transition-colors" style="color: #654321;" onmouseover="this.style.color='#8b1538'" onmouseout="this.style.color='#654321'">Home</a>
+                    <a href="#about" class="text-gray-700 transition-colors" style="color: #654321;" onmouseover="this.style.color='#8b1538'" onmouseout="this.style.color='#654321'">About</a>
+                    <a href="#portfolio" class="text-gray-700 transition-colors" style="color: #654321;" onmouseover="this.style.color='#8b1538'" onmouseout="this.style.color='#654321'">Portfolio</a>
+                    <a href="#services" class="text-gray-700 transition-colors" style="color: #654321;" onmouseover="this.style.color='#8b1538'" onmouseout="this.style.color='#654321'">Services</a>
+                    <a href="#contact" class="text-gray-700 transition-colors" style="color: #654321;" onmouseover="this.style.color='#8b1538'" onmouseout="this.style.color='#654321'">Contact</a>
+                </div>
+                <button id="menu-btn" class="md:hidden" style="color: #8b1538;">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform md:hidden">
+        <div class="flex flex-col items-center justify-center h-full space-y-8 text-xl">
+            <a href="#home" class="transition-colors mobile-link" style="color: #654321;" onmouseover="this.style.color='#8b1538'" onmouseout="this.style.color='#654321'">Home</a>
+            <a href="#about" class="transition-colors mobile-link" style="color: #654321;" onmouseover="this.style.color='#8b1538'" onmouseout="this.style.color='#654321'">About</a>
+            <a href="#portfolio" class="transition-colors mobile-link" style="color: #654321;" onmouseover="this.style.color='#8b1538'" onmouseout="this.style.color='#654321'">Portfolio</a>
+            <a href="#services" class="transition-colors mobile-link" style="color: #654321;" onmouseover="this.style.color='#8b1538'" onmouseout="this.style.color='#654321'">Services</a>
+            <a href="#contact" class="transition-colors mobile-link" style="color: #654321;" onmouseover="this.style.color='#8b1538'" onmouseout="this.style.color='#654321'">Contact</a>                                           
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="section pt-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-left">
+                    <h1 class="text-5xl md:text-7xl font-bold text-gray-800 mb-6">
+                        Hi, I'm <span class="text-transparent bg-clip-text" style="background: linear-gradient(to right, #8b1538, #654321); -webkit-background-clip: text; background-clip: text;">Hiraya</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        A passionate graphic designer who creates magical visual experiences with a touch of cuteness and creativity
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <button onclick="scrollToSection('portfolio')" class="text-white px-8 py-4 rounded-full font-semibold hover:shadow-lg transition-all transform hover:scale-105" style="background: linear-gradient(to right, #8b1538, #654321);">
+                            View My Work
+                        </button>
+                        <button onclick="scrollToSection('contact')" class="border-2 px-8 py-4 rounded-full font-semibold transition-all" style="border-color: #8b1538; color: #8b1538;" onmouseover="this.style.backgroundColor='#8b1538'; this.style.color='#fdf5e6';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='#8b1538';">
+                            Let's Chat
+                        </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="blob w-80 h-80 mx-auto opacity-20" style="background: linear-gradient(to right, #f5f5dc, #deb887);"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <!-- Profile Picture with Upload -->
+                        <div class="w-64 h-64 rounded-full flex items-center justify-center shadow-xl floating relative overflow-hidden cursor-pointer" style="background: linear-gradient(to bottom right, #fdf5e6, #f5f5dc);" onclick="document.getElementById('profile-upload').click()">
+                            <img id="profile-image" class="w-full h-full object-cover rounded-full hidden" alt="Profile Picture">
+                            <div id="profile-placeholder" class="text-center">
+                                <div class="text-6xl mb-2">👩‍🎨</div>
+                                <p class="text-sm font-medium" style="color: #8b1538;">Click to Upload Photo</p>
+                            </div>
+                            <input type="file" id="profile-upload" accept="image/*" class="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="section" style="background-color: rgba(253, 245, 230, 0.7);">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">About Me</h2>
+                <p class="text-xl text-gray-600">Getting to know the creative mind behind the designs</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Hello! I'm Hiraya, a graphic designer who believes that every design should tell a story and spark joy. With a passion for minimalist aesthetics and cute details, I create visual experiences that are both beautiful and meaningful.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        My design philosophy centers around simplicity, functionality, and a touch of whimsy. I love working with brands that want to stand out while maintaining elegance and charm.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div class="text-center p-6 bg-white rounded-2xl shadow-sm">
+                            <div class="text-3xl mb-2">🎨</div>
+                            <h3 class="font-semibold text-gray-800">Creative</h3>
+                            <p class="text-sm text-gray-600">Innovative solutions</p>
+                        </div>
+                        <div class="text-center p-6 bg-white rounded-2xl shadow-sm">
+                            <div class="text-3xl mb-2">✨</div>
+                            <h3 class="font-semibold text-gray-800">Detail-Oriented</h3>
+                            <p class="text-sm text-gray-600">Pixel perfect designs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="rounded-3xl p-8 shadow-lg" style="background: linear-gradient(to bottom right, #fdf5e6, #f5f5dc);">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Skills & Tools</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">Adobe Illustrator</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="h-2 rounded-full w-11/12" style="background: linear-gradient(to right, #8b1538, #654321);"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">Photoshop</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="h-2 rounded-full w-10/12" style="background: linear-gradient(to right, #8b1538, #654321);"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">Figma</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="h-2 rounded-full w-full" style="background: linear-gradient(to right, #8b1538, #654321);"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">Branding</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="h-2 rounded-full w-11/12" style="background: linear-gradient(to right, #8b1538, #654321);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">My Portfolio</h2>
+                <p class="text-xl text-gray-600">A collection of my favorite design projects</p>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="filterProjects('all')" class="filter-btn text-white px-6 py-3 rounded-full font-medium transition-all" style="background-color: #6b7280;">All Projects</button>
+                <button onclick="filterProjects('branding')" class="filter-btn bg-white px-6 py-3 rounded-full font-medium transition-all" style="color: #e11d48;" onmouseover="this.style.backgroundColor='#e11d48'; this.style.color='white';" onmouseout="this.style.backgroundColor='white'; this.style.color='#e11d48';">Branding</button>
+                <button onclick="filterProjects('web')" class="filter-btn bg-white px-6 py-3 rounded-full font-medium transition-all" style="color: #e11d48;" onmouseover="this.style.backgroundColor='#e11d48'; this.style.color='white';" onmouseout="this.style.backgroundColor='white'; this.style.color='#e11d48';">Web Design</button>
+                <button onclick="filterProjects('print')" class="filter-btn bg-white px-6 py-3 rounded-full font-medium transition-all" style="color: #e11d48;" onmouseover="this.style.backgroundColor='#e11d48'; this.style.color='white';" onmouseout="this.style.backgroundColor='white'; this.style.color='#e11d48';">Print Design</button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card branding card-hover bg-white rounded-3xl overflow-hidden shadow-lg">
+                    <div class="h-48 flex items-center justify-center" style="background: linear-gradient(135deg, #f9f2f4, #e5d3d8);">
+                        <div class="text-center">
+                            <div class="text-4xl mb-2">🌸</div>
+                            <p class="font-medium" style="color: #8b1538;">Brand Identity</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Sakura Café Branding</h3>
+                        <p class="text-gray-600 mb-4">Complete brand identity for a cute Japanese-inspired café</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full text-sm" style="background-color: #f5f5dc; color: #8b1538;">Branding</span>
+                            <span class="px-3 py-1 rounded-full text-sm" style="background-color: #fdf5e6; color: #654321;">Logo Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card web card-hover bg-white rounded-3xl overflow-hidden shadow-lg">
+                    <div class="h-48 flex items-center justify-center" style="background: linear-gradient(135deg, #f5f5f5, #d1d5db);">
+                        <div class="text-center">
+                            <div class="text-4xl mb-2">💻</div>
+                            <p class="font-medium" style="color: #6b7280;">Web Design</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Minimalist Portfolio</h3>
+                        <p class="text-gray-600 mb-4">Clean and modern portfolio website for a photographer</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full text-sm" style="background-color: #f3f4f6; color: #6b7280;">Web Design</span>
+                            <span class="px-3 py-1 rounded-full text-sm" style="background-color: #e5e7eb; color: #4b5563;">UI/UX</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card print card-hover bg-white rounded-3xl overflow-hidden shadow-lg">
+                    <div class="h-48 flex items-center justify-center" style="background: linear-gradient(135deg, #fdf2f8, #f3e8ff);">
+                        <div class="text-center">
+                            <div class="text-4xl mb-2">📖</div>
+                            <p class="font-medium" style="color: #be185d;">Print Design</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Magazine Layout</h3>
+                        <p class="text-gray-600 mb-4">Editorial design for a lifestyle magazine spread</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full text-sm" style="background-color: #fce7f3; color: #be185d;">Print</span>
+                            <span class="px-3 py-1 rounded-full text-sm" style="background-color: #f3e8ff; color: #a21caf;">Editorial</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card branding card-hover bg-white rounded-3xl overflow-hidden shadow-lg">
+                    <div class="h-48 flex items-center justify-center" style="background: linear-gradient(135deg, #f9f2f4, #e5d3d8);">
+                        <div class="text-center">
+                            <div class="text-4xl mb-2">🍯</div>
+                            <p class="font-medium" style="color: #8b1538;">Package Design</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Honey Brand Packaging</h3>
+                        <p class="text-gray-600 mb-4">Organic honey brand packaging with cute bee illustrations</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full text-sm" style="background-color: #fce7f3; color: #be185d;">Packaging</span>
+                            <span class="px-3 py-1 rounded-full text-sm" style="background-color: #f9f2f4; color: #8b1538;">Illustration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card web card-hover bg-white rounded-3xl overflow-hidden shadow-lg">
+                    <div class="h-48 flex items-center justify-center" style="background: linear-gradient(135deg, #f5f5f5, #d1d5db);">
+                        <div class="text-center">
+                            <div class="text-4xl mb-2">📱</div>
+                            <p class="font-medium" style="color: #6b7280;">App Design</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Meditation App UI</h3>
+                        <p class="text-gray-600 mb-4">Calming and intuitive interface for a mindfulness app</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full text-sm" style="background-color: #f3f4f6; color: #6b7280;">Mobile</span>
+                            <span class="px-3 py-1 rounded-full text-sm" style="background-color: #e5e7eb; color: #4b5563;">UI Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card print card-hover bg-white rounded-3xl overflow-hidden shadow-lg">
+                    <div class="h-48 flex items-center justify-center" style="background: linear-gradient(135deg, #fdf2f8, #f3e8ff);">
+                        <div class="text-center">
+                            <div class="text-4xl mb-2">🎪</div>
+                            <p class="font-medium" style="color: #be185d;">Event Design</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Festival Poster Series</h3>
+                        <p class="text-gray-600 mb-4">Vibrant poster designs for a summer music festival</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full text-sm" style="background-color: #fce7f3; color: #be185d;">Poster</span>
+                            <span class="px-3 py-1 rounded-full text-sm" style="background-color: #f3e8ff; color: #a21caf;">Event</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Services Section -->
+    <section id="services" class="section" style="background-color: rgba(253, 245, 230, 0.7);">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Services</h2>
+                <p class="text-xl text-gray-600">What I can help you create</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-lg card-hover text-center">
+                    <div class="text-5xl mb-4">🎨</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Brand Identity</h3>
+                    <p class="text-gray-600 mb-6">Complete brand packages including logos, color palettes, and brand guidelines</p>
+                    <div class="text-2xl font-bold" style="color: #8b1538;">Starting at $500</div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-lg card-hover text-center">
+                    <div class="text-5xl mb-4">💻</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Web Design</h3>
+                    <p class="text-gray-600 mb-6">Beautiful, responsive websites that convert visitors into customers</p>
+                    <div class="text-2xl font-bold" style="color: #8b1538;">Starting at $800</div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-lg card-hover text-center">
+                    <div class="text-5xl mb-4">📱</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">UI/UX Design</h3>
+                    <p class="text-gray-600 mb-6">User-friendly interfaces that provide amazing user
+experiences</p>
+                    <div class="text-2xl font-bold" style="color: #8b1538;">Starting at $600</div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-lg card-hover text-center">
+                    <div class="text-5xl mb-4">📦</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Package Design</h3>
+                    <p class="text-gray-600 mb-6">Eye-catching packaging that makes your products stand out</p>
+                    <div class="text-2xl font-bold" style="color: #8b1538;">Starting at $400</div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-lg card-hover text-center">
+                    <div class="text-5xl mb-4">📖</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Print Design</h3>
+                    <p class="text-gray-600 mb-6">Brochures, flyers, business cards, and other print materials</p>
+                    <div class="text-2xl font-bold" style="color: #8b1538;">Starting at $200</div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-lg card-hover text-center">
+                    <div class="text-5xl mb-4">✨</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Custom Projects</h3>
+                    <p class="text-gray-600 mb-6">Have something unique in mind? Let's discuss your
+custom project</p>
+                    <div class="text-2xl font-bold" style="color: #8b1538;">Let's Talk!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Let's Work Together</h2>
+                <p class="text-xl text-gray-600">Ready to bring your vision to life? I'd love to hear from you!</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <!-- Edit Contact Info Button -->
+                    <div class="text-center mb-6">
+                        <button onclick="toggleEditMode()" id="edit-btn" class="text-white px-6 py-2 rounded-full font-medium transition-all" style="background-color: #8b1538;" onmouseover="this.style.backgroundColor='#654321';" onmouseout="this.style.backgroundColor='#8b1538';">                                                                                                                                                                                                                                                                    
+                            Edit Contact Info
+                        </button>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: #f5f5dc;">
+                            <span class="text-xl">📧</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-gray-800">Email</h3>
+                            <p id="email-display" class="text-gray-600">hello@hiraya.design</p>
+                            <input type="email" id="email-edit" class="hidden w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none transition-colors" style="border-color: #8b1538;" value="hello@hiraya.design">
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: #f5f5dc;">
+                            <span class="text-xl">📱</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-gray-800">Phone</h3>
+                            <p id="phone-display" class="text-gray-600">+1 (555) 123-4567</p>
+                            <input type="tel" id="phone-edit" class="hidden w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none transition-colors" style="border-color: #8b1538;" value="+1 (555) 123-4567">
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: #f5f5dc;">
+                            <span class="text-xl">📍</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-gray-800">Location</h3>
+                            <p id="location-display" class="text-gray-600">Available Worldwide</p>
+                            <input type="text" id="location-edit" class="hidden w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none transition-colors" style="border-color: #8b1538;" value="Available Worldwide">
+                        </div>
+                    </div>
+
+                    <!-- Social Media Links -->
+                    <div class="pt-6">
+                        <h3 class="font-semibold text-gray-800 mb-4">Follow Me</h3>
+                        
+                        <!-- Instagram -->
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-700">Instagram:</span>
+                                <div class="flex items-center space-x-2">
+                                    <span id="instagram-display" class="text-gray-600">@hiraya_design</span>
+                                    <input type="text" id="instagram-edit" class="hidden px-2 py-1 border border-gray-200 rounded focus:outline-none transition-colors" style="border-color: #8b1538;" value="@hiraya_design">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Media Icons -->
+                        <div class="flex space-x-4">
+                            <a href="#" id="instagram-link" class="w-10 h-10 rounded-full flex items-center justify-center text-white hover:shadow-lg transition-all" style="background: linear-gradient(to right, #8b1538, #654321);">
+                                <span class="text-sm">IG</span>
+                            </a>
+                        </div>
+
+                        <!-- Save/Cancel Buttons (hidden by default) -->
+                        <div id="edit-buttons" class="hidden mt-6 flex space-x-4">
+                            <button onclick="saveContactInfo()" class="bg-green-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-green-700 transition-all">
+                                Save Changes
+                            </button>
+                            <button onclick="cancelEdit()" class="bg-gray-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-gray-600 transition-all">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-lg">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 transition-colors" placeholder="Your lovely name">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 transition-colors" placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Project Type</label>
+                            <select class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 transition-colors">
+                                <option>Brand Identity</option>
+                                <option>Web Design</option>
+                                <option>UI/UX Design</option>
+                                <option>Package Design</option>
+                                <option>Print Design</option>
+                                <option>Custom Project</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 transition-colors" placeholder="Tell me about your dream project..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-orange-600 to-red-500 text-white py-4 rounded-xl font-semibold hover:shadow-lg transition-all transform hover:scale-105">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="text-3xl font-bold mb-4 text-orange-200">Hiraya</div>
+            <p class="text-gray-400 mb-6">Creating beautiful designs with love and creativity</p>
+            <div class="border-t border-gray-800 pt-6">
+                <p class="text-gray-500">© 2024 Hiraya. Made with love and lots of creativity - Version 11</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('translate-x-full');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }                                            
+
+        // Navigation links smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Portfolio filter
+        function filterProjects(category) {
+            const projects = document.querySelectorAll('.project-card');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            // Update button styles
+            filterBtns.forEach(btn => {
+                btn.style.backgroundColor = 'white';
+                btn.style.color = '#e11d48';
+            });
+            
+            if (category === 'all') {
+                event.target.style.backgroundColor = '#6b7280';
+                event.target.style.color = 'white';
+            } else {
+                event.target.style.backgroundColor = '#e11d48';
+                event.target.style.color = 'white';
+            }
+            
+            // Filter projects
+            projects.forEach(project => {
+                if (category === 'all' || project.classList.contains(category)) {
+                    project.style.display = 'block';
+                    setTimeout(() => {
+                        project.style.opacity = '1';
+                        project.style.transform = 'scale(1)';
+                    }, 100);
+                } else {
+                    project.style.opacity = '0';
+                    project.style.transform = 'scale(0.8)';
+                    setTimeout(() => {
+                        project.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+            button.innerHTML = 'Message Sent!';
+            button.classList.add('bg-green-500');
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('bg-green-500');
+                this.reset();
+            }, 3000);
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+
+        // Profile picture upload functionality
+        document.getElementById('profile-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const profileImage = document.getElementById('profile-image');
+                    const placeholder = document.getElementById('profile-placeholder');
+                    
+                    profileImage.src = e.target.result;
+                    profileImage.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+                    
+                    // Save the image to localStorage so it persists
+                    localStorage.setItem('profileImage', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Contact info editing functionality
+        let isEditMode = false;
+
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const editBtn = document.getElementById('edit-btn');
+            const editButtons = document.getElementById('edit-buttons');
+            
+            // Toggle display/edit elements
+            const fields = ['email', 'phone', 'location', 'instagram'];
+            
+            fields.forEach(field => {
+                const display = document.getElementById(field + '-display');
+                const edit = document.getElementById(field + '-edit');
+                
+                if (isEditMode) {
+                    display.classList.add('hidden');
+                    edit.classList.remove('hidden');
+                } else {
+                    display.classList.remove('hidden');
+                    edit.classList.add('hidden');
+                }
+            });
+            
+            if (isEditMode) {
+                editBtn.textContent = 'Cancel Edit';
+                editBtn.classList.remove('bg-orange-600', 'hover:bg-orange-700');
+                editBtn.classList.add('bg-gray-500', 'hover:bg-gray-600');
+                editButtons.classList.remove('hidden');
+            } else {
+                editBtn.textContent = 'Edit Contact Info';
+                editBtn.classList.remove('bg-gray-500', 'hover:bg-gray-600');
+                editBtn.classList.add('bg-orange-600', 'hover:bg-orange-700');
+                editButtons.classList.add('hidden');
+            }
+        }
+
+        function saveContactInfo() {
+            // Update display values with edit values
+            const fields = ['email', 'phone', 'location', 'instagram'];
+            
+            fields.forEach(field => {
+                const display = document.getElementById(field + '-display');
+                const edit = document.getElementById(field + '-edit');
+                display.textContent = edit.value;
+            });
+            
+            // Save to localStorage for persistence
+            const contactData = {};
+            fields.forEach(field => {
+                contactData[field] = document.getElementById(field + '-edit').value;
+            });
+            localStorage.setItem('contactInfo', JSON.stringify(contactData));
+            
+            // Show success message
+            const editBtn = document.getElementById('edit-btn');
+            const originalText = editBtn.textContent;
+            editBtn.textContent = 'Saved!';
+            editBtn.classList.remove('bg-gray-500', 'hover:bg-gray-600');
+            editBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+            
+            setTimeout(() => {
+                toggleEditMode();
+            }, 1500);
+        }
+
+        function cancelEdit() {
+            // Restore original values
+            const savedData = localStorage.getItem('contactInfo');
+            if (savedData) {
+                const contactData = JSON.parse(savedData);
+                Object.keys(contactData).forEach(field => {
+                    const edit = document.getElementById(field + '-edit');
+                    if (edit) edit.value = contactData[field];
+                });
+            }
+            toggleEditMode();
+        }
+
+        // Load saved contact info on page load
+        window.addEventListener('load', function() {
+            const savedData = localStorage.getItem('contactInfo');
+            if (savedData) {
+                const contactData = JSON.parse(savedData);
+                Object.keys(contactData).forEach(field => {
+                    const display = document.getElementById(field + '-display');
+                    const edit = document.getElementById(field + '-edit');
+                    if (display) display.textContent = contactData[field];
+                    if (edit) edit.value = contactData[field];
+                });
+            }
+            
+            // Load saved profile picture
+            const savedImage = localStorage.getItem('profileImage');
+            if (savedImage) {
+                const profileImage = document.getElementById('profile-image');
+                const placeholder = document.getElementById('profile-placeholder');
+                profileImage.src = savedImage;
+                profileImage.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9808a625961d03ad',t:'MTc1ODExMjU4NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>                                                                        
+
+
+
+
+
+
+
+
+
+
+
+
+
